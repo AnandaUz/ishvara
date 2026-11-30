@@ -26,7 +26,8 @@ export const sBlock_dinamic = async () => {
     const item = lastWeek[i] as { _id: number; count: number };
     const page = core.pagesURLData.getPathById(item._id);
 
-    let segments = page?.split("/").filter(Boolean);
+    const [pathOnly = "", searchOnly] = (page || "").split("?");
+    let segments = pathOnly.split("/").filter(Boolean);
 
     if (segments?.length == 0) segments = ["🏠"];
     let eventName = segments
@@ -40,6 +41,9 @@ export const sBlock_dinamic = async () => {
         return `<span class="${cls}">${segment}</span>`;
       })
       .join("");
+    if (searchOnly) {
+      eventName += `<span class="s-param">?${searchOnly}</span>`;
+    }
 
     let history: number[] = [];
     for (let w of Object.values(data)) {

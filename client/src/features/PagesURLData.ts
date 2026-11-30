@@ -16,15 +16,25 @@ export class PagesURLData {
     return this.allPages.get(id)?.path;
   }
   getUrlStrById(id: number) {
-    const path = this.getPathById(id);
+    let path = this.getPathById(id);
     if (!path) return "";
-    let segments = path.split("/").filter(Boolean);
+    try {
+      path = decodeURI(path);
+    } catch {
+      // keep as is
+    }
+    const [pathOnly = "", searchOnly] = path.split("?");
+    let segments = pathOnly.split("/").filter(Boolean);
     if (segments.length == 0) segments = ["🏠"];
-    return segments
+    let html = segments
       .map((segment, i) => {
         let cls = `s${i + 1}`;
         return `<b class="${cls}">${segment}</b>`;
       })
       .join("");
+    if (searchOnly) {
+      html += `<b class="s-param">?${searchOnly}</b>`;
+    }
+    return html;
   }
 }

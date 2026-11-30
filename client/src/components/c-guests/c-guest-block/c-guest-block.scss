@@ -498,6 +498,13 @@ c-guest-block {
           }
         }
 
+        &.s-param {
+          font-weight: normal;
+          font-size: 11px;
+          color: #a86200;
+          margin-left: 2px;
+        }
+
         &.up,
         &.down {
           background: #4e9b74;

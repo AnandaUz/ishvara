@@ -1,3 +1,5 @@
+import { cleanPagePath } from "@shared/utils/pathUtils";
+
 const API_URL =
   "https://ishvara-api-7097239392.europe-west1.run.app" + "/api/tracker";
 
@@ -54,8 +56,11 @@ class Guest {
   private lastScrollY = 0;
 
   private getPagePath(): string {
-    const hash = window.location.hash;
-    return window.location.pathname + (hash && hash !== "#" ? hash : "");
+    return cleanPagePath(
+      window.location.pathname,
+      window.location.search,
+      window.location.hash,
+    );
   }
 
   constructor() {

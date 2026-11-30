@@ -422,7 +422,12 @@ export class CGuestBlock extends HTMLElement {
         let urlStr = "";
 
         if (typeof event[1] === "string") {
-          let segments = event![1].toString().split("/").filter(Boolean);
+          let raw = event[1].toString();
+          try {
+            raw = decodeURI(raw);
+          } catch {}
+          const [pathOnly = "", searchOnly] = raw.split("?");
+          let segments = pathOnly.split("/").filter(Boolean);
           if (segments.length == 0) segments = ["🏠"];
           urlStr = segments
             .map((segment, i) => {
@@ -433,6 +438,9 @@ export class CGuestBlock extends HTMLElement {
               return `<b class="${cls}">${segment}</b>`;
             })
             .join("");
+          if (searchOnly) {
+            urlStr += `<b class="s-param">?${searchOnly}</b>`;
+          }
         } else {
           urlStr = core.pagesURLData.getUrlStrById(Number(event[1])) || "?";
         }

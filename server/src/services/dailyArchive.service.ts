@@ -8,6 +8,7 @@ import {
 } from "../../../shared/types/ClientEvents.js";
 import Guest from "../models/Guest.js";
 import Pages from "../models/Pages.js";
+import { safeDecodeURI } from "../../../shared/utils/pathUtils.js";
 import { ServerTools } from "../utils/ServerTools.js";
 
 class PagesStatistics {
@@ -24,7 +25,8 @@ class PagesStatistics {
     });
   }
 
-  findOrCreatePage(path: string) {
+  findOrCreatePage(rawPath: string) {
+    const path = safeDecodeURI(rawPath);
     if (this.pagesMap.has(path)) return this.pagesMap.get(path)!;
     this.maxId++;
     this.pagesMap.set(path, this.maxId);

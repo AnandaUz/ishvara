@@ -6,6 +6,7 @@ import {
   CLIENT_EVENTS_TOOLS,
 } from "../../../shared/types/ClientEvents.js";
 import { encode2ByteEvents } from "../../../shared/utils/eventCodec.js";
+import { safeDecodeURI } from "../../../shared/utils/pathUtils.js";
 import Guest from "../models/Guest.js";
 import Pages from "../models/Pages.js";
 
@@ -23,7 +24,8 @@ export class PagesStatistics {
     });
   }
 
-  findOrCreatePage(path: string): number {
+  findOrCreatePage(rawPath: string): number {
+    const path = safeDecodeURI(rawPath);
     if (this.pagesMap.has(path)) return this.pagesMap.get(path)!;
     this.maxId++;
     this.pagesMap.set(path, this.maxId);

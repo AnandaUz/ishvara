@@ -1,5 +1,6 @@
 import Pages from "../models/Pages.js";
 import { Request, Response } from "express";
+import { safeDecodeURI } from "../../../shared/utils/pathUtils.js";
 
 export const PageController = {
   getAll: async (_req: Request, res: Response) => {
@@ -7,6 +8,9 @@ export const PageController = {
     res.json(pages);
   },
   create: async (req: Request, res: Response) => {
+    if (req.body && typeof req.body.path === "string") {
+      req.body.path = safeDecodeURI(req.body.path);
+    }
     const page = new Pages(req.body);
     await page.save();
     res.json(page);

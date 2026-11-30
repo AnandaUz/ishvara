@@ -1,21 +1,24 @@
 import { Request, Response } from "express";
 import Company from "../models/Company.js";
 import Pages from "../models/Pages.js";
+import { cleanPagePath } from "../../../shared/utils/pathUtils.js";
 
 export function normalizePath(input: string): string {
   let s = input.trim();
   if (!s) return "";
+  let pathname = s;
+  let search = "";
   try {
-    if (s.startsWith("http://") || s.startsWith("https://")) {
-      const u = new URL(s);
-      s = u.pathname;
-    }
+    const u =
+      s.startsWith("http://") || s.startsWith("https://")
+        ? new URL(s)
+        : new URL(s, "http://dummy.local");
+    pathname = u.pathname;
+    search = u.search;
   } catch {
     // keep as is
   }
-  if (!s.startsWith("/")) s = "/" + s;
-  if (s.length > 1 && s.endsWith("/")) s = s.slice(0, -1);
-  return s;
+  return cleanPagePath(pathname, search);
 }
 
 async function resolvePageIds(urls: string[]): Promise<number[]> {
