@@ -166,7 +166,7 @@ export async function pushEvents(req: Request, res: Response) {
         _id,
         $or: [{ events: { $type: "array" } }, { events: { $exists: false } }],
       },
-      { $push: { events: { $each: events } }, $set: { lastChange } },
+      { $push: { events: { $each: events } }, $set: { lc: lastChange } },
     );
 
     if (result.matchedCount === 0) {
@@ -179,7 +179,7 @@ export async function pushEvents(req: Request, res: Response) {
       const merged = [...decoded, ...events];
       await Guest.updateOne(
         { _id },
-        { $set: { events: merged, lastChange } },
+        { $set: { events: merged, lc: lastChange } },
       );
     }
 
