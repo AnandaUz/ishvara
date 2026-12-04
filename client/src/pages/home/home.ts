@@ -12,6 +12,7 @@ import { EVENTS } from "@/features/store";
 import "@/components/c-statictics-block/c-statictics-block";
 import type { CStaticticsBlock } from "@/components/c-statictics-block/c-statictics-block";
 import { api } from "@/services/api";
+import { render as renderRoute } from "@/features/router";
 import { sBlock_dinamic } from "./sBlock_dinamic";
 import "@/components/c-company-modal/c-company-modal";
 import type { CCompanyModal } from "@/components/c-company-modal/c-company-modal";
@@ -42,9 +43,15 @@ export const homePage: Page = () => {
       let activeProjectId = core.localPersistence.state.projectId;
       const projectModal = document.getElementById("project-modal") as CProjectModal;
       const btnEditProjects = document.getElementById("btn-edit-projects") as HTMLButtonElement;
+      const btnRedirect = document.getElementById("btn-redirect") as HTMLButtonElement;
 
       btnEditProjects?.addEventListener("click", () => {
         projectModal?.open();
+      });
+
+      btnRedirect?.addEventListener("click", () => {
+        history.pushState({}, "", "/redirect");
+        renderRoute();
       });
 
       const reloadProjects = async () => {

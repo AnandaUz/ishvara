@@ -4,6 +4,10 @@
   "installCommand": "npm install --no-audit",
   "rewrites": [
     {
+      "source": "/r/:slug",
+      "destination": "/api/redirect?slug=:slug"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

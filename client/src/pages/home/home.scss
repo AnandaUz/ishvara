@@ -40,6 +40,12 @@
           flex: 1;
      }
 
+     .projects-actions {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+     }
+
      .btn-edit-projects {
           display: flex;
           align-items: center;

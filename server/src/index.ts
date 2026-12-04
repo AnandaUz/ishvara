@@ -13,6 +13,7 @@ import statisticsRouter from "./routers/statistics.routers.js";
 import serverRouter from "./routers/server.routers.js";
 import companyRouter from "./routers/company.routers.js";
 import projectRouter from "./routers/project.routers.js";
+import redirectRouter from "./routers/redirect.routers.js";
 import Project from "./models/Project.js";
 import { initGuestCleanupCron } from "./services/guestCleanup.service.js";
 import { initHourlyProcessorCron } from "./services/hourlyProcessor.service.js";
@@ -57,6 +58,7 @@ app.use("/api/server", serverRouter);
 app.use("/api/pages", pagesRouter);
 app.use("/api/companies", companyRouter);
 app.use("/api/projects", projectRouter);
+app.use("/api/redirects", redirectRouter);
 
 // app.use('/api/users', userRoutes);
 // app.use('/api/auth', authRoutes);

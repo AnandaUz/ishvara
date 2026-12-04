@@ -1,0 +1,286 @@
+.redirect-page {
+  background: #f1f5f9;
+}
+
+.redirect-page-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.redirect-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  h1 {
+    margin: 0;
+    font-size: 20px;
+    color: #0f172a;
+  }
+}
+
+.redirect-header-left,
+.redirect-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.edge-badge {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #334155;
+  font-weight: 500;
+
+  &.is-ok {
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  &.is-warn {
+    background: #fef3c7;
+    color: #92400e;
+  }
+}
+
+.redirect-form-card,
+.redirect-list-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 16px 18px;
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    color: #0f172a;
+  }
+}
+
+.redirect-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+  color: #334155;
+
+  input,
+  select {
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #0f172a;
+    background: #ffffff;
+
+    &:focus {
+      outline: none;
+      border-color: #0284c7;
+    }
+  }
+}
+
+.slug-input-wrap {
+  display: flex;
+  align-items: center;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #f8fafc;
+
+  .slug-prefix {
+    padding: 0 8px 0 10px;
+    font-size: 12px;
+    color: #64748b;
+    white-space: nowrap;
+  }
+
+  input {
+    border: none;
+    border-left: 1px solid #e2e8f0;
+    border-radius: 0;
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.form-message {
+  font-size: 13px;
+
+  &.is-error {
+    color: #dc2626;
+  }
+
+  &.is-ok {
+    color: #16a34a;
+  }
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-danger-sm,
+.btn-sm {
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.15s;
+}
+
+.btn-primary {
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid #0284c7;
+  background: #0284c7;
+  color: #ffffff;
+
+  &:hover {
+    background: #0369a1;
+  }
+}
+
+.btn-secondary {
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+
+  &:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+  }
+}
+
+.btn-sm {
+  padding: 4px 8px;
+  font-size: 12px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0369a1;
+
+  &:hover {
+    background: #e0f2fe;
+    border-color: #7dd3fc;
+  }
+}
+
+.btn-danger-sm {
+  padding: 4px 8px;
+  font-size: 12px;
+  border: 1px solid #fecaca;
+  background: #fff5f5;
+  color: #dc2626;
+
+  &:hover {
+    background: #fee2e2;
+  }
+}
+
+.redirect-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+
+  h2 {
+    margin: 0;
+  }
+
+  .total-count {
+    font-size: 12px;
+    color: #64748b;
+  }
+}
+
+.redirect-table-wrap {
+  overflow-x: auto;
+}
+
+.redirect-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+
+  th,
+  td {
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+  }
+
+  th {
+    color: #475569;
+    font-weight: 600;
+    font-size: 12px;
+  }
+
+  .col-url {
+    max-width: 280px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .col-clicks {
+    font-weight: 600;
+    color: #0369a1;
+  }
+
+  .col-actions {
+    display: flex;
+    gap: 6px;
+    white-space: nowrap;
+  }
+}
+
+.short-url-link {
+  color: #0284c7;
+  font-weight: 500;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.redirect-subtext {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.empty-state {
+  padding: 20px 0;
+  color: #64748b;
+  font-size: 13px;
+}

@@ -1,0 +1,60 @@
+<div class="redirect-page-container">
+  <div class="redirect-header">
+    <div class="redirect-header-left">
+      <button id="btn-redirect-back" class="btn-secondary" type="button">← Назад</button>
+      <h1>Пересылки (Редиректы)</h1>
+    </div>
+    <div class="redirect-header-right">
+      <span id="edge-status-badge" class="edge-badge">Проверка Edge Config...</span>
+      <button id="btn-sync-edge" class="btn-secondary" type="button">Синхронизировать с Edge Config</button>
+    </div>
+  </div>
+
+  <div class="redirect-form-card">
+    <h2 id="redirect-form-title">Новая пересылка</h2>
+    <form id="redirect-form" class="redirect-form">
+      <div class="form-row">
+        <label class="form-field">
+          <span>Проект (куда добавится гость)</span>
+          <select id="redirect-project" required></select>
+        </label>
+
+        <label class="form-field">
+          <span>Короткий путь (slug)</span>
+          <div class="slug-input-wrap">
+            <span class="slug-prefix">https://i.esho.uz/r/</span>
+            <input id="redirect-slug" type="text" placeholder="medit1" pattern="[a-z0-9_-]+" required />
+          </div>
+        </label>
+      </div>
+
+      <div class="form-row">
+        <label class="form-field form-field-wide">
+          <span>Целевой URL (Reels, YouTube и т.д.)</span>
+          <input id="redirect-target" type="url" placeholder="https://www.instagram.com/reel/..." required />
+        </label>
+
+        <label class="form-field">
+          <span>Название / заметка</span>
+          <input id="redirect-title" type="text" placeholder="Медитация в Reels" />
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button id="btn-redirect-submit" class="btn-primary" type="submit">Создать ссылку</button>
+        <button id="btn-redirect-cancel" class="btn-secondary" type="button" hidden>Отмена</button>
+        <span id="redirect-form-message" class="form-message"></span>
+      </div>
+    </form>
+  </div>
+
+  <div class="redirect-list-card">
+    <div class="redirect-list-header">
+      <h2>Список пересылок</h2>
+      <span id="redirect-total-count" class="total-count"></span>
+    </div>
+    <div id="redirect-table-wrap" class="redirect-table-wrap">
+      <div class="empty-state">Загрузка...</div>
+    </div>
+  </div>
+</div>

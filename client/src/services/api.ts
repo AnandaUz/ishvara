@@ -3,6 +3,7 @@ import type { IMessage } from "@shared/types/IMessage";
 import type { IPixelEventData } from "@shared/types/Is";
 import type { ICompanyEntity } from "@shared/types/ICompanyEntity";
 import type { IProjectEntity } from "@shared/types/IProjectEntity";
+import type { IRedirect } from "@shared/types/IRedirect";
 
 export const api = {
   /**
@@ -72,6 +73,46 @@ export const api = {
           method: "DELETE",
         },
       );
+      return await res.json();
+    },
+  },
+  redirect: {
+    getAll: async (): Promise<{ items: IRedirect[]; edgeConfigConfigured: boolean }> => {
+      const res = await fetch(import.meta.env.VITE_API_URL + "/api/redirects");
+      if (!res.ok) return { items: [], edgeConfigConfigured: false };
+      return await res.json();
+    },
+    create: async (
+      data: Pick<IRedirect, "slug" | "targetUrl" | "projectId" | "title">,
+    ): Promise<{ item?: IRedirect; sync?: { synced: boolean; reason?: string }; error?: string }> => {
+      const res = await fetch(import.meta.env.VITE_API_URL + "/api/redirects", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      return await res.json();
+    },
+    update: async (
+      id: string,
+      data: Pick<IRedirect, "slug" | "targetUrl" | "projectId" | "title">,
+    ): Promise<{ item?: IRedirect; sync?: { synced: boolean; reason?: string }; error?: string }> => {
+      const res = await fetch(import.meta.env.VITE_API_URL + `/api/redirects/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      return await res.json();
+    },
+    delete: async (id: string): Promise<{ ok?: boolean; error?: string }> => {
+      const res = await fetch(import.meta.env.VITE_API_URL + `/api/redirects/${id}`, {
+        method: "DELETE",
+      });
+      return await res.json();
+    },
+    syncAll: async (): Promise<{ count?: number; sync?: { synced: boolean; reason?: string }; error?: string }> => {
+      const res = await fetch(import.meta.env.VITE_API_URL + "/api/redirects/sync", {
+        method: "POST",
+      });
       return await res.json();
     },
   },

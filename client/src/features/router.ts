@@ -10,6 +10,8 @@ const routes: Routes = {
     import("../pages/admin/admin").then((m) => m.adminPage(params)),
   "/server": (params) =>
     import("../pages/server/server").then((m) => m.serverPage(params)),
+  "/redirect": (params) =>
+    import("../pages/redirect/redirect").then((m) => m.redirectPage(params)),
 };
 export async function init() {
   renderHeader();
